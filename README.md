@@ -52,18 +52,26 @@ npm run dev          # http://localhost:3000
 npm run typecheck    # tsc --noEmit
 npm run lint         # ESLint
 npm run test         # Vitest
-npm run build        # Production build
-npm run start        # Serve production build
+npm run build        # Static export to ./out (GitHub Pages paths)
 ```
 
-## Deploy free (e.g. Vercel)
+Preview the static export locally (served under `/mediasaver`):
 
-1. Push this repository to GitHub.
-2. In [Vercel](https://vercel.com), **Import** the repo.
-3. Framework preset: **Next.js** (defaults are fine).
-4. Deploy — open the URL on your Android phone and use **Add to Home screen** for an app-like shortcut (PWA manifest included).
+```bash
+npm run build && npx --yes serve out -l 4173
+# Open http://localhost:4173/mediasaver/
+```
 
-No paid services or backend are required for v1.
+## Deploy on GitHub Pages (free)
+
+**Live site:** [https://khrrmmalik.github.io/mediasaver/](https://khrrmmalik.github.io/mediasaver/)
+
+1. Push to the `main` branch (or run the **Deploy GitHub Pages** workflow manually via **Actions → Deploy GitHub Pages → Run workflow**).
+2. In the repository on GitHub: **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. After the workflow succeeds, the site is available at the URL above. On Android, use **Add to Home screen** for an app-like shortcut (PWA manifest included).
+
+No paid hosting or backend is required for v1.
 
 ## Security note (future backend)
 
